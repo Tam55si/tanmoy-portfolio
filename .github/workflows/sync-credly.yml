@@ -1,6 +1,11 @@
 name: Sync Credly credentials
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-credly.yml"
+      - "scripts/sync_credly.py"
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
