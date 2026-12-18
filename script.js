@@ -301,11 +301,18 @@ const renderCredentials = badges => {
     card.target = "_blank";
     card.rel = "noopener noreferrer";
     card.setAttribute("aria-label", `Open ${badge.name} issued by ${badge.issuer} on Credly`);
-    const image = document.createElement("img");
-    image.className = "credential-badge-image";
-    image.loading = "lazy";
-    image.alt = "";
-    if (typeof badge.image === "string" && badge.image.startsWith("https://images.credly.com/")) image.src = badge.image;
+    const image = document.createElement("div");
+    image.className = "credential-badge-placeholder";
+    image.setAttribute("aria-hidden", "true");
+    image.textContent = "✧";
+    if (typeof badge.image === "string" && badge.image.startsWith("https://images.credly.com/")) {
+      const badgeImage = document.createElement("img");
+      badgeImage.className = "credential-badge-image";
+      badgeImage.loading = "lazy";
+      badgeImage.alt = "";
+      badgeImage.src = badge.image;
+      image.replaceWith(badgeImage);
+    }
     const details = document.createElement("div");
     details.className = "credential-details";
     const name = document.createElement("h3");
@@ -314,7 +321,7 @@ const renderCredentials = badges => {
     issuer.textContent = badge.issuer || "Issuer not listed";
     const date = document.createElement("span");
     date.className = "credential-date";
-    date.textContent = `ISSUED ${formatCredentialDate(badge.issued)}`;
+    date.textContent = badge.issued ? `ISSUED ${formatCredentialDate(badge.issued)}` : "CREDENTIAL LINK";
     const verify = document.createElement("span");
     verify.className = "credential-verify";
     verify.textContent = "VERIFY ON CREDLY ↗";
@@ -322,7 +329,7 @@ const renderCredentials = badges => {
     card.append(image, details);
     credentialTrack.append(card);
   });
-  credentialStatus.textContent = `${badges.length} PUBLIC CREDENTIAL${badges.length === 1 ? "" : "S"} · SORTED NEWEST FIRST`;
+  credentialStatus.textContent = `${badges.length} MANUALLY ADDED CREDENTIALS · IN PROVIDED ORDER`;
 };
 if (credentialTrack) {
   fetch("credentials.json", { cache: "no-store" })
