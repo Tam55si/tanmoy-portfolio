@@ -119,23 +119,22 @@
 @media(max-width:420px){.pipeline{grid-template-columns:1fr}}
 
 
-/* Credential vault: horizontally scrollable verified badge gallery */
+
+/* Credential vault: responsive card grid, no horizontal scrolling */
 .credential-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
 .credential-toolbar .hint{margin:0}
-.credential-status{font:9px var(--mono);letter-spacing:.07em;color:#7bea42;margin:0 0 10px}
-.credential-track{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scrollbar-color:#426d2c #0b1309;scrollbar-width:thin}
-.credential-card{flex:0 0 270px;min-height:150px;display:flex;align-items:center;gap:13px;padding:14px;border:1px solid #29451f;background:linear-gradient(145deg,#101b0c,#080e07);color:inherit;text-decoration:none;scroll-snap-align:start;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+.credential-status{font:9px var(--mono);letter-spacing:.07em;color:#7bea42;margin:0 0 12px}
+.credential-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;overflow:visible;padding:0}
+.credential-card{min-width:0;min-height:185px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:17px 13px;border:1px solid #29451f;background:linear-gradient(145deg,#101b0c,#080e07);color:inherit;text-decoration:none;text-align:center;transition:border-color .18s ease,transform .18s ease,background .18s ease}
 .credential-card:hover,.credential-card:focus-visible{border-color:#7bea42;background:#14220f;transform:translateY(-2px);outline:none}
-.credential-badge-image{width:76px;height:76px;flex:0 0 76px;object-fit:contain}
-.credential-details{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.credential-details h3{margin:0;color:#d7e8ce;font-size:12px;line-height:1.35}
+.credential-badge-placeholder{position:relative;width:78px;height:78px;flex:0 0 78px;display:grid;place-items:center;color:#7bea42}
+.credential-badge-placeholder svg{width:100%;height:100%}
+.credential-badge-placeholder span{position:absolute;bottom:5px;right:2px;font:8px var(--mono);color:#d7e8ce;background:#14220f;border:1px solid #426d2c;padding:1px 3px}
+.credential-details{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.credential-details h3{margin:0;color:#d7e8ce;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .credential-details p{margin:0;color:#91a489;font-size:10px;line-height:1.4}
-.credential-date{font:8px var(--mono);color:#718b67}
 .credential-verify{font:8px var(--mono);color:#7bea42;margin-top:3px}
-.credential-empty{padding:20px;border:1px dashed #29451f;color:#91a489;font:10px/1.6 var(--mono);min-width:100%;text-align:center}
-.credential-footnote{margin-top:8px}
-@media(max-width:560px){.credential-card{flex-basis:245px;min-height:138px;padding:12px}.credential-badge-image{width:64px;height:64px;flex-basis:64px}.credential-toolbar{align-items:flex-start}.credential-toolbar .btn{width:100%;text-align:center}}
-
-/* Fallback icon for manually added credentials without supplied badge artwork */
-.credential-badge-placeholder{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border:1px solid #426d2c;background:#14220f;color:#7bea42;font-size:34px}
-@media(max-width:560px){.credential-badge-placeholder{width:64px;height:64px;flex-basis:64px}}
+.credential-footnote{margin-top:12px}
+@media(max-width:900px){.credential-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.credential-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.credential-card{min-height:175px;padding:13px 9px}.credential-toolbar{align-items:flex-start}.credential-toolbar .btn{width:100%;text-align:center}}
+@media(max-width:360px){.credential-track{grid-template-columns:1fr}}
