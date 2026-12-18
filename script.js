@@ -304,7 +304,7 @@ if (credentialTrack && credentialStatus) {
     const icon = document.createElement("div");
     icon.className = "credential-badge-placeholder";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = String(index + 1).padStart(2, "0");
+    icon.innerHTML = '<svg viewBox="0 0 100 100" role="presentation" focusable="false"><path d="M50 5 62 15 78 14 82 30 95 40 88 55 92 72 75 80 66 94 50 88 34 94 25 80 8 72 12 55 5 40 18 30 22 14 38 15Z" fill="#14220f" stroke="#78e342" stroke-width="2"/><circle cx="50" cy="46" r="23" fill="#0a1009" stroke="#a0f477" stroke-width="2"/><path d="m50 30 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#78e342"/><path d="M38 69 34 91 50 82 66 91 62 69" fill="#29451f" stroke="#78e342" stroke-width="2"/></svg><span>' + String(index + 1).padStart(2, "0") + '</span>';
     const details = document.createElement("div");
     details.className = "credential-details";
     const name = document.createElement("h3");
