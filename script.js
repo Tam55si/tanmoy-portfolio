@@ -211,8 +211,19 @@ const renderRecoveryProfile = profileName => {
   }
 };
 
-const recoveryProfileSelect = document.getElementById("recovery-profile");
-if (recoveryProfileSelect) {
-  recoveryProfileSelect.addEventListener("change", () => renderRecoveryProfile(recoveryProfileSelect.value));
-  renderRecoveryProfile(recoveryProfileSelect.value);
+const recoveryProfileOptions = document.getElementById("recovery-profile");
+if (recoveryProfileOptions) {
+  const profileButtons = recoveryProfileOptions.querySelectorAll("[data-profile]");
+  profileButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const selectedProfile = button.dataset.profile;
+      profileButtons.forEach(option => {
+        const active = option === button;
+        option.classList.toggle("is-active", active);
+        option.setAttribute("aria-pressed", String(active));
+      });
+      renderRecoveryProfile(selectedProfile);
+    });
+  });
+  renderRecoveryProfile("business");
 }
