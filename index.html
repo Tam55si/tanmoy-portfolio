@@ -93,6 +93,36 @@
         <div class="cluster-legend"><span><i></i> Running</span><span><i></i> Ready node</span><span>Namespace: default</span></div>
       </div>
       <p class="disclaimer">Conceptual topology with sample names and states; no live Kubernetes cluster is connected.</p>
+      <div class="kube-playbook">
+        <div class="playbook-heading"><div><span class="eyebrow">QUICK INCIDENT RUNBOOK</span><h3>COMMON KUBERNETES TROUBLESHOOTING</h3></div><span class="demo-tag">4 FIELD CHECKS</span></div>
+        <div class="playbook-grid">
+          <details class="playbook-item">
+            <summary><span class="playbook-number">01</span><span><b>CrashLoopBackOff</b><small>Container repeatedly starts and exits</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>Check</b> — inspect current and previous container logs, then review pod events.</p><pre><code>kubectl logs &lt;pod&gt; -n &lt;namespace&gt;
+kubectl logs &lt;pod&gt; -n &lt;namespace&gt; --previous
+kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;</code></pre><p><b>Common fixes</b> — correct the startup command or configuration, verify required Secrets and ConfigMaps, check probes and resource limits. Fix the cause before restarting the workload.</p></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">02</span><span><b>ImagePullBackOff</b><small>Node cannot download the container image</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>Check</b> — inspect pod events and confirm the image reference.</p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get pod &lt;pod&gt; -n &lt;namespace&gt; -o jsonpath='{.spec.containers[*].image}'</code></pre><p><b>Common fixes</b> — correct the registry, repository and tag; confirm the image exists; configure a valid imagePullSecret and ensure the node can reach the registry.</p></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">03</span><span><b>Pod stuck in Pending</b><small>Scheduler cannot place the pod on a node</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>Check</b> — inspect scheduling events, node readiness and allocatable resources.</p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get nodes
+kubectl describe nodes</code></pre><p><b>Common fixes</b> — adjust realistic CPU/memory requests, free capacity or scale the node pool; correct node selectors, affinity or taints/tolerations; verify PVCs if storage is blocking scheduling.</p></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">04</span><span><b>Service unreachable</b><small>Pods run, but clients cannot reach the application</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>Check</b> — verify Service selectors, endpoints and target ports.</p><pre><code>kubectl get svc -n &lt;namespace&gt;
+kubectl describe svc &lt;service&gt; -n &lt;namespace&gt;
+kubectl get endpoints &lt;service&gt; -n &lt;namespace&gt;
+kubectl get pods --show-labels -n &lt;namespace&gt;</code></pre><p><b>Common fixes</b> — align Service selectors with pod labels, correct port/targetPort, confirm readiness probes pass, and review NetworkPolicies or ingress rules where applicable.</p></div>
+          </details>
+        </div>
+        <p class="playbook-note">Run commands in the correct cluster context and namespace. These are diagnostic examples; validate the cause before changing or deleting production resources.</p>
+      </div>
     </section>
 
     <section class="section wrap reveal" id="pipeline">
