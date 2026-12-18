@@ -278,66 +278,45 @@ pipelineButtons.forEach(button => {
 });
 
 
-// Credential vault: generated daily from the public Credly badge feed.
+// Credential vault: manually maintained links; no network request or automatic sync.
+const MANUAL_CREDENTIALS = [
+  { name: "Credly Certification 01", issuer: "Credly", url: "https://www.credly.com/badges/c704db25-c8dc-4ba1-b23b-8e7e95b20dc7" },
+  { name: "Credly Certification 02", issuer: "Credly", url: "https://www.credly.com/badges/80189be4-ed2e-423d-99f3-5f52a3aa14ea" },
+  { name: "Credly Certification 03", issuer: "Credly", url: "https://www.credly.com/badges/e7a96d8a-edbc-4cf1-8605-83f83f33a87f" },
+  { name: "Credly Certification 04", issuer: "Credly", url: "https://www.credly.com/badges/8468b37b-9f3e-4661-bcd5-1eea6e446d1d" },
+  { name: "Credly Certification 05", issuer: "Credly", url: "https://www.credly.com/badges/432bb1ae-2fa1-40c9-8e8d-5c499e50c09a" },
+  { name: "Credly Certification 06", issuer: "Credly", url: "https://www.credly.com/badges/d1121e6e-def9-4dd9-acdc-7004628291ad" },
+  { name: "Credly Certification 07", issuer: "Credly", url: "https://www.credly.com/badges/b6bc15a1-aac4-4c0b-83c0-4dec4defdc6d" },
+  { name: "Credly Certification 08", issuer: "Credly", url: "https://www.credly.com/badges/90f8d2ed-ecda-4fce-912d-8ad8aeff8e2b" },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", url: "https://learn.microsoft.com/api/credentials/share/en-us/TanmoySi-5199/FD2C2613BA5ABE31?sharingId=20A1D04B2B26F1AE" }
+];
 const credentialTrack = document.getElementById("credential-track");
 const credentialStatus = document.getElementById("credential-status");
-const formatCredentialDate = value => {
-  if (!value) return "DATE NOT PROVIDED";
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(date);
-};
-const renderCredentials = badges => {
-  if (!credentialTrack || !credentialStatus) return;
+if (credentialTrack && credentialStatus) {
   credentialTrack.replaceChildren();
-  if (!Array.isArray(badges) || badges.length === 0) {
-    credentialTrack.innerHTML = '<div class="credential-empty">No public, accepted Credly badges were returned. Open your Credly profile to check badge visibility and acceptance.</div>';
-    credentialStatus.textContent = "0 PUBLIC CREDENTIALS FOUND";
-    return;
-  }
-  badges.forEach(badge => {
+  MANUAL_CREDENTIALS.forEach((credential, index) => {
     const card = document.createElement("a");
     card.className = "credential-card";
-    card.href = badge.url;
+    card.href = credential.url;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
-    card.setAttribute("aria-label", `Open ${badge.name} issued by ${badge.issuer} on Credly`);
-    const image = document.createElement("div");
-    image.className = "credential-badge-placeholder";
-    image.setAttribute("aria-hidden", "true");
-    image.textContent = "✧";
-    if (typeof badge.image === "string" && badge.image.startsWith("https://images.credly.com/")) {
-      const badgeImage = document.createElement("img");
-      badgeImage.className = "credential-badge-image";
-      badgeImage.loading = "lazy";
-      badgeImage.alt = "";
-      badgeImage.src = badge.image;
-      image.replaceWith(badgeImage);
-    }
+    card.setAttribute("aria-label", `Open ${credential.name} issued by ${credential.issuer}`);
+    const icon = document.createElement("div");
+    icon.className = "credential-badge-placeholder";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = String(index + 1).padStart(2, "0");
     const details = document.createElement("div");
     details.className = "credential-details";
     const name = document.createElement("h3");
-    name.textContent = badge.name || "Credly badge";
+    name.textContent = credential.name;
     const issuer = document.createElement("p");
-    issuer.textContent = badge.issuer || "Issuer not listed";
-    const date = document.createElement("span");
-    date.className = "credential-date";
-    date.textContent = badge.issued ? `ISSUED ${formatCredentialDate(badge.issued)}` : "CREDENTIAL LINK";
+    issuer.textContent = credential.issuer;
     const verify = document.createElement("span");
     verify.className = "credential-verify";
-    verify.textContent = "VERIFY ON CREDLY ↗";
-    details.append(name, issuer, date, verify);
-    card.append(image, details);
+    verify.textContent = credential.issuer === "Microsoft" ? "VIEW CREDENTIAL ↗" : "VERIFY ON CREDLY ↗";
+    details.append(name, issuer, verify);
+    card.append(icon, details);
     credentialTrack.append(card);
   });
-  credentialStatus.textContent = `${badges.length} MANUALLY ADDED CREDENTIALS · IN PROVIDED ORDER`;
-};
-if (credentialTrack) {
-  fetch("credentials.json", { cache: "no-store" })
-    .then(response => { if (!response.ok) throw new Error("Credential feed unavailable"); return response.json(); })
-    .then(data => renderCredentials(data.badges))
-    .catch(error => {
-      credentialTrack.innerHTML = '<div class="credential-empty">The badge feed could not be loaded. The daily Credly sync must complete successfully before badges appear here. You can still open your public Credly profile to verify your credentials.</div>';
-      if (credentialStatus) credentialStatus.textContent = "BADGE FEED NOT AVAILABLE · CHECK GITHUB ACTIONS";
-      console.warn("Credential vault feed request failed:", error);
-    });
+  credentialStatus.textContent = `${MANUAL_CREDENTIALS.length} MANUALLY ADDED CREDENTIALS`;
 }
