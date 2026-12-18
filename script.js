@@ -1,30 +1,23 @@
-// Personalize these values before publishing.
+// Public profile links used by the portfolio.
 const PROFILE = {
-  credly: "", // e.g. https://www.credly.com/users/your-handle
-  linkedin: "", // e.g. https://www.linkedin.com/in/your-profile
-  github: "", // e.g. https://github.com/your-username
-  email: "" // professional email address
+  credly: "https://www.credly.com/users/tanmoy-si",
+  linkedin: "https://www.linkedin.com/in/tanmoy-si-1a2329b4",
+  github: "https://github.com/Tam55si",
+  email: "tanmoy.si20@gmail.com"
 };
 
-const setExternalLink = (id, url, fallbackLabel) => {
+const setExternalLink = (id, url) => {
   const el = document.getElementById(id);
   if (!el) return;
-  if (url) {
-    el.href = url;
-    el.target = "_blank";
-    el.rel = "noopener noreferrer";
-  } else {
-    el.href = "#";
-    el.addEventListener("click", event => {
-      event.preventDefault();
-      alert(`Add your ${fallbackLabel} URL in script.js before publishing.`);
-    });
-  }
+  el.href = url;
+  el.target = "_blank";
+  el.rel = "noopener noreferrer";
 };
-setExternalLink("credly-link", PROFILE.credly, "Credly profile");
-setExternalLink("linkedin-link", PROFILE.linkedin, "LinkedIn");
-setExternalLink("github-link", PROFILE.github, "GitHub");
-if (PROFILE.email) document.getElementById("email-link").href = `mailto:${PROFILE.email}`;
+setExternalLink("credly-link", PROFILE.credly);
+setExternalLink("linkedin-link", PROFILE.linkedin);
+setExternalLink("github-link", PROFILE.github);
+const emailLink = document.getElementById("email-link");
+if (emailLink) emailLink.href = `mailto:${PROFILE.email}`;
 
 document.getElementById("year").textContent = new Date().getFullYear();
 const menuButton = document.querySelector(".menu-toggle");
