@@ -85,6 +85,64 @@ const DEMO_SCENARIOS = {
   }
 };
 
+const KUBE_SCENARIOS = {
+  normal: [
+    { status: "READY", workload: "web-app", detail: "3 pods · all Running", pods: [["deployment / web-app","RUNNING"],["pod / web-app-7d9","RUNNING"],["pod / metrics-agent","RUNNING"]] },
+    { status: "READY", workload: "api", detail: "3 pods · all Running", pods: [["deployment / api","RUNNING"],["pod / api-6bc","RUNNING"],["pod / log-agent","RUNNING"]] },
+    { status: "READY", workload: "worker", detail: "3 pods · all Running", pods: [["deployment / worker","RUNNING"],["pod / worker-4f2","RUNNING"],["pod / metrics-agent","RUNNING"]] }
+  ],
+  load: [
+    { status: "HIGH CPU", workload: "web-app", detail: "3 pods · CPU throttling observed", pods: [["deployment / web-app","RUNNING"],["pod / web-app-7d9","THROTTLED"],["pod / metrics-agent","RUNNING"]] },
+    { status: "READY", workload: "api", detail: "3 pods · autoscaling active (demo)", pods: [["deployment / api","RUNNING"],["pod / api-6bc","RUNNING"],["pod / log-agent","RUNNING"]] },
+    { status: "PRESSURE", workload: "worker", detail: "3 pods · resource pressure", pods: [["deployment / worker","RUNNING"],["pod / worker-4f2","CPU PRESSURE"],["pod / metrics-agent","RUNNING"]] }
+  ],
+  degraded: [
+    { status: "NOT READY", workload: "web-app", detail: "1 pod CrashLoopBackOff · 2 unavailable", pods: [["deployment / web-app","DEGRADED"],["pod / web-app-7d9","CRASH LOOP"],["pod / metrics-agent","RUNNING"]] },
+    { status: "DEGRADED", workload: "api", detail: "API pod failing readiness checks", pods: [["deployment / api","DEGRADED"],["pod / api-6bc","NOT READY"],["pod / log-agent","RUNNING"]] },
+    { status: "READY", workload: "worker", detail: "Worker pods Running", pods: [["deployment / worker","RUNNING"],["pod / worker-4f2","RUNNING"],["pod / metrics-agent","RUNNING"]] }
+  ]
+};
+
+let selectedWorker = "worker-01";
+const updateKubernetesTopology = scenarioName => {
+  const nodes = KUBE_SCENARIOS[scenarioName] || KUBE_SCENARIOS.normal;
+  const controlState = document.getElementById("control-state");
+  if (controlState) controlState.textContent = scenarioName === "degraded" ? "READY · WORKERS DEGRADED" : scenarioName === "load" ? "READY · CAPACITY PRESSURE" : "READY";
+
+  document.querySelectorAll(".ops-node").forEach((button, index) => {
+    const node = nodes[index];
+    if (!node) return;
+    const state = button.querySelector(".node-state");
+    if (state) state.textContent = node.status;
+    button.classList.toggle("is-node-warning", node.status === "HIGH CPU" || node.status === "PRESSURE" || node.status === "DEGRADED");
+    button.classList.toggle("is-node-critical", node.status === "NOT READY");
+    button.querySelectorAll(".pod").forEach((pod, podIndex) => {
+      const item = node.pods[podIndex];
+      if (!item) return;
+      pod.innerHTML = `<i></i> ${item[0]} <b class="pod-state">${item[1]}</b>`;
+      pod.classList.toggle("is-pod-warning", ["THROTTLED","CPU PRESSURE","DEGRADED"].includes(item[1]));
+      pod.classList.toggle("is-pod-critical", ["CRASH LOOP","NOT READY"].includes(item[1]));
+    });
+  });
+  renderWorkerInspector(selectedWorker, nodes);
+};
+
+const renderWorkerInspector = (workerId, nodes = KUBE_SCENARIOS[document.querySelector(".scenario-btn.active")?.dataset.scenario || "normal"]) => {
+  const index = Number(workerId.slice(-2)) - 1;
+  const node = nodes[index];
+  const inspector = document.getElementById("node-inspector");
+  if (!node || !inspector) return;
+  const title = `WORKER NODE ${String(index + 1).padStart(2, "0")} · SELECTED · ${node.status}`;
+  inspector.replaceChildren();
+  const heading = document.createElement("b");
+  heading.textContent = title;
+  const summary = document.createElement("span");
+  summary.textContent = `Workload: ${node.workload} · ${node.detail}`;
+  const note = document.createElement("small");
+  note.textContent = "Illustrative scenario state; no Kubernetes API is connected.";
+  inspector.append(heading, summary, note);
+};
+
 const makePolyline = values => values.map((y, index) => `${index * 40},${y}`).join(" ");
 const renderDemoScenario = scenarioName => {
   const data = DEMO_SCENARIOS[scenarioName] || DEMO_SCENARIOS.normal;
@@ -119,6 +177,7 @@ const renderDemoScenario = scenarioName => {
     row.classList.toggle("is-unhealthy", status === "CRITICAL" || status === "DEGRADED");
     row.classList.toggle("is-warning", status === "WARNING");
   });
+  updateKubernetesTopology(scenarioName);
   const events = document.getElementById("ops-events");
   if (events) events.innerHTML = data.events.map(([time, level, message]) =>
     `<p><time>${time}</time> <b class="event-${level.toLowerCase()}">${level}</b> ${message}</p>`
@@ -134,21 +193,16 @@ document.querySelectorAll(".scenario-btn").forEach(button => {
   button.addEventListener("click", () => renderDemoScenario(button.dataset.scenario));
 });
 
-const NODE_DETAILS = {
-  "worker-01": ["WORKER NODE 01 · SELECTED", "Workload: web-app · Pods: 3 · Sample state: Running"],
-  "worker-02": ["WORKER NODE 02 · SELECTED", "Workload: api · Pods: 3 · Sample state: Running"],
-  "worker-03": ["WORKER NODE 03 · SELECTED", "Workload: worker · Pods: 3 · Sample state: Running"]
-};
 document.querySelectorAll(".ops-node").forEach(button => {
   button.addEventListener("click", () => {
+    selectedWorker = button.dataset.node;
     document.querySelectorAll(".ops-node").forEach(node => {
       const selected = node === button;
       node.classList.toggle("selected", selected);
       node.setAttribute("aria-pressed", String(selected));
     });
-    const detail = NODE_DETAILS[button.dataset.node];
-    const inspector = document.getElementById("node-inspector");
-    if (inspector && detail) inspector.innerHTML = `<b>${detail[0]}</b><span>${detail[1]}</span><small>Illustrative node details; no Kubernetes API is connected.</small>`;
+    const scenario = document.querySelector(".scenario-btn.active")?.dataset.scenario || "normal";
+    renderWorkerInspector(selectedWorker, KUBE_SCENARIOS[scenario]);
   });
 });
 
