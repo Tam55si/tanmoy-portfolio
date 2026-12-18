@@ -140,12 +140,12 @@
         <div class="ops-subheading"><div><span class="eyebrow">03 / RESILIENCE &amp; DISASTER RECOVERY</span><h3>RECOVERY OBJECTIVES</h3></div><span class="demo-tag">INTERACTIVE DEMO · NOT SLA</span></div>
         <div class="recovery-panel">
           <div class="recovery-selector">
-            <label for="recovery-profile">SELECT A SAMPLE WORKLOAD PROFILE</label>
-            <select id="recovery-profile">
-              <option value="critical">Critical workload</option>
-              <option value="business" selected>Business application</option>
-              <option value="standard">Standard workload</option>
-            </select>
+            <span class="recovery-selector-label">SELECT A SAMPLE WORKLOAD PROFILE</span>
+            <div class="recovery-profile-options" id="recovery-profile" role="group" aria-label="Select a sample workload profile">
+              <button class="recovery-profile-btn" type="button" data-profile="critical" aria-pressed="false"><strong>01 / CRITICAL</strong><span>High business impact</span></button>
+              <button class="recovery-profile-btn is-active" type="button" data-profile="business" aria-pressed="true"><strong>02 / BUSINESS</strong><span>Balanced recovery</span></button>
+              <button class="recovery-profile-btn" type="button" data-profile="standard" aria-pressed="false"><strong>03 / STANDARD</strong><span>Longer recovery window</span></button>
+            </div>
           </div>
           <div class="recovery-grid">
             <article class="recovery-card"><div class="recovery-label"><span>RPO</span><small>RECOVERY POINT OBJECTIVE</small></div><strong id="recovery-rpo">15 <small>MIN</small></strong><p id="recovery-rpo-desc">The maximum acceptable amount of recent data loss. A 15-minute RPO means the recovered data should be no more than 15 minutes behind the disruption.</p><div class="recovery-foot" id="recovery-rpo-method">EXAMPLE: FREQUENT BACKUPS OR REPLICATION</div></article>
