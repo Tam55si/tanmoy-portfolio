@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050805" />
+  <meta name="description" content="Tanmoy Si — DevOps and Cloud Engineer portfolio." />
+  <title>Tanmoy Si | DevOps & Cloud Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar wrap">
+    <a class="brand" href="#home">TS<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">ABOUT</a><a href="#stack">STACK</a><a href="#credentials">CREDENTIALS</a><a href="#ops">OPS VIEW</a>
+    </nav>
+    <span class="online"><i></i> AVAILABLE FOR DISCUSSION</span>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="terminal-window reveal">
+        <div class="terminal-title"><span class="dots"><b></b><b></b><b></b></span><span>tanmoy@cloud-engineer: ~ / profile.sh</span><span class="terminal-status">BASH</span></div>
+        <div class="terminal-body">
+          <p class="prompt">tanmoy@cloud-engineer:~$ <span>whoami</span></p>
+          <h1>TANMOY SI</h1>
+          <p class="role"><span class="prompt-symbol">&gt;</span> DevOps &amp; Cloud Engineer<span class="cursor">▋</span></p>
+          <p class="intro" id="about">DevOps and SRE professional with 7 years of overall IT experience, including 4+ years in cloud infrastructure, DevOps and site reliability engineering. Experienced in AWS and Azure production operations, with exposure to GCP and OCI.</p>
+          <p class="prompt command">tanmoy@cloud-engineer:~$ <span>./show_profile.sh</span></p>
+          <div class="boot-lines"><p>[<em>OK</em>] Loading professional profile</p><p>[<em>OK</em>] Initializing cloud &amp; DevOps modules</p><p>[<em>OK</em>] Credentials interface ready</p></div>
+          <div class="hero-actions">
+            <a class="btn primary" href="resume.docx" download>↓ DOWNLOAD RESUME</a>
+            <a class="btn secondary" href="#credentials">▣ VIEW CERTIFICATIONS</a>
+          </div>
+          <p class="hint">Resume file: <code>resume.docx</code> — your supplied resume is attached.</p>
+        </div>
+      </div>
+      <div class="hero-meta reveal"><span>LOCATION <b>KOLKATA, INDIA</b></span><span>EXPERIENCE <b>7 YEARS IT · 4+ CLOUD/DEVOPS</b></span><span>FOCUS <b>DEVOPS / SRE</b></span></div>
+    </section>
+
+    <section class="section wrap reveal" id="stack">
+      <div class="section-heading"><div><span class="eyebrow">01 / TECHNICAL PROFILE</span><h2>LOADED MODULES</h2></div><span class="section-note">SKILLS &amp; TOOLING</span></div>
+      <div class="module-grid">
+        <article class="module"><span class="module-icon">☁</span><h3>CLOUD</h3><p>AWS · Google Cloud · Azure · OCI</p></article>
+        <article class="module"><span class="module-icon">⌘</span><h3>LINUX &amp; SCRIPTING</h3><p>Linux · Windows Server · PowerShell</p></article>
+        <article class="module"><span class="module-icon">▧</span><h3>INFRASTRUCTURE AS CODE</h3><p>OpenTofu · Terraform</p></article>
+        <article class="module"><span class="module-icon">⚙</span><h3>CONFIGURATION</h3><p>Ansible · Playbooks · Automation</p></article>
+        <article class="module"><span class="module-icon">⬡</span><h3>CONTAINERS</h3><p>Docker · Kubernetes · Helm</p></article>
+        <article class="module"><span class="module-icon">⇢</span><h3>CI / CD</h3><p>Jenkins · Azure DevOps · GitHub Actions · Git</p></article>
+        <article class="module"><span class="module-icon">◉</span><h3>OBSERVABILITY</h3><p>Grafana · Azure Monitor · CloudWatch</p></article>
+        <article class="module"><span class="module-icon">▤</span><h3>OPERATIONS</h3><p>Incident & Change Management · Backup/DR · Runbooks</p></article>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="automation">
+      <div class="section-heading"><div><span class="eyebrow">02 / AUTOMATION WORKFLOW</span><h2>PROVISION → CONFIGURE → DEPLOY</h2></div><span class="demo-tag">ILLUSTRATIVE</span></div>
+      <div class="automation-grid">
+        <article class="tool-card"><div class="tool-head"><span class="tool-mark">TF</span><div><h3>OpenTofu / Terraform</h3><p>Infrastructure provisioning</p></div></div><div class="code-label">main.tf</div><pre><code><span class="code-purple">resource</span> <span class="code-green">"aws_instance"</span> <span class="code-yellow">"web"</span> {
+  ami           = var.ami_id
+  instance_type = var.instance_type
+
+  tags = {
+    Name = <span class="code-green">"web-server"</span>
+  }
+}</code></pre><p class="card-foot">Declarative infrastructure · Plan &amp; apply workflow</p></article>
+        <article class="tool-card"><div class="tool-head"><span class="tool-mark ansible">A</span><div><h3>Ansible</h3><p>Configuration management</p></div></div><div class="code-label">configure_servers.yml</div><pre><code><span class="code-purple">- name:</span> Configure web servers
+  hosts: webservers
+  become: <span class="code-yellow">true</span>
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present</code></pre><p class="card-foot">Repeatable configuration · Idempotent tasks</p></article>
+      </div>
+      <p class="disclaimer">Code snippets are illustrative learning examples, not representations of employer infrastructure.</p>
+    </section>
+
+    <section class="section wrap reveal" id="cluster">
+      <div class="section-heading"><div><span class="eyebrow">03 / CONTAINER ORCHESTRATION</span><h2>KUBERNETES CLUSTER MAP</h2></div><span class="demo-tag">CONCEPT VIEW</span></div>
+      <div class="cluster-panel">
+        <div class="cluster-control"><span class="kube-symbol">⎈</span><div><strong>CONTROL PLANE</strong><small>API SERVER · SCHEDULER · CONTROLLER MANAGER</small></div><span class="state">● READY</span></div>
+        <div class="connector"></div>
+        <div class="node-grid">
+          <article class="node"><div class="node-title"><span>▣</span> WORKER NODE 01 <b>READY</b></div><div class="pod"><i></i> deployment / web-app</div><div class="pod"><i></i> pod / web-app-7d9</div><div class="pod"><i></i> pod / metrics-agent</div></article>
+          <article class="node"><div class="node-title"><span>▣</span> WORKER NODE 02 <b>READY</b></div><div class="pod"><i></i> deployment / api</div><div class="pod"><i></i> pod / api-6bc</div><div class="pod"><i></i> pod / log-agent</div></article>
+          <article class="node"><div class="node-title"><span>▣</span> WORKER NODE 03 <b>READY</b></div><div class="pod"><i></i> deployment / worker</div><div class="pod"><i></i> pod / worker-4f2</div><div class="pod"><i></i> pod / metrics-agent</div></article>
+        </div>
+        <div class="cluster-legend"><span><i></i> Running</span><span><i></i> Ready node</span><span>Namespace: default</span></div>
+      </div>
+      <p class="disclaimer">Conceptual topology with sample names and states; no live Kubernetes cluster is connected.</p>
+    </section>
+
+    <section class="section wrap reveal" id="pipeline">
+      <div class="section-heading"><div><span class="eyebrow">04 / DELIVERY AUTOMATION</span><h2>CI / CD PIPELINE</h2></div><span class="demo-tag">SAMPLE FLOW</span></div>
+      <div class="pipeline">
+        <div class="pipe-step"><span>01</span><b>GIT PUSH</b><small>Source control</small></div><div class="pipe-arrow">→</div>
+        <div class="pipe-step"><span>02</span><b>BUILD</b><small>Jenkins</small></div><div class="pipe-arrow">→</div>
+        <div class="pipe-step"><span>03</span><b>TEST</b><small>Quality checks</small></div><div class="pipe-arrow">→</div>
+        <div class="pipe-step"><span>04</span><b>DEPLOY</b><small>Release</small></div>
+      </div>
+    </section>
+
+    <section class="section wrap reveal" id="ops">
+      <div class="section-heading"><div><span class="eyebrow">05 / OBSERVABILITY</span><h2>SYSTEM MONITOR</h2></div><span class="demo-tag">DEMO MODE</span></div>
+      <div class="dashboard">
+        <div class="dash-top"><div><span class="live-dot"></span> PLATFORM OVERVIEW <small>· SAMPLE TELEMETRY</small></div><span>LAST 60 MIN</span></div>
+        <div class="metric-grid">
+          <article class="metric"><span>CPU UTILIZATION</span><strong>42<small>%</small></strong><div class="meter"><i style="width:42%"></i></div><small>Within sample threshold</small></article>
+          <article class="metric"><span>MEMORY UTILIZATION</span><strong>68<small>%</small></strong><div class="meter"><i style="width:68%"></i></div><small>Within sample threshold</small></article>
+          <article class="metric"><span>AVAILABILITY</span><strong>99.9<small>%</small></strong><div class="meter"><i style="width:99.9%"></i></div><small>Illustrative SLO panel</small></article>
+          <article class="metric"><span>NETWORK LOAD</span><strong>56<small>%</small></strong><div class="meter"><i style="width:56%"></i></div><small>Sample throughput</small></article>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card"><div class="chart-title">RESOURCE UTILIZATION <span>CPU / MEMORY</span></div><svg viewBox="0 0 600 170" role="img" aria-label="Illustrative CPU and memory trend chart"><defs><pattern id="grid" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 34" fill="none" stroke="#20351d" stroke-width="1"/></pattern></defs><rect width="600" height="170" fill="url(#grid)"/><polyline points="0,125 40,112 80,120 120,76 160,88 200,52 240,75 280,61 320,98 360,66 400,78 440,42 480,58 520,36 560,51 600,30" fill="none" stroke="#7bea42" stroke-width="3"/><polyline points="0,145 40,137 80,140 120,126 160,132 200,112 240,119 280,106 320,121 360,100 400,110 440,91 480,102 520,82 560,93 600,75" fill="none" stroke="#42c9b0" stroke-width="3"/></svg><div class="chart-legend"><span><i></i> CPU</span><span><i></i> MEMORY</span></div></article>
+          <article class="chart-card health-card"><div class="chart-title">SERVICE HEALTH <span>MOCK STATUS</span></div><div class="health-row"><span>API GATEWAY</span><b>● HEALTHY</b></div><div class="health-row"><span>APPLICATION</span><b>● HEALTHY</b></div><div class="health-row"><span>DATABASE</span><b>● HEALTHY</b></div><div class="health-row"><span>MONITORING</span><b>● HEALTHY</b></div><div class="health-row"><span>CONTAINER PLATFORM</span><b>● HEALTHY</b></div></article>
+        </div>
+        <div class="event-log"><div class="chart-title">EVENT LOG <span>SIMULATED</span></div><p><time>10:42:08</time> <b>INFO</b> Metrics collection cycle completed</p><p><time>10:41:52</time> <b>INFO</b> Sample deployment status: successful</p><p><time>10:40:17</time> <b>INFO</b> All demo service checks passed</p></div>
+      </div>
+      <p class="disclaimer">All dashboard figures, service states, graphs and events are fixed sample data for visual demonstration only. They are not live production metrics.</p>
+    </section>
+
+    <section class="section wrap reveal" id="credentials">
+      <div class="section-heading"><div><span class="eyebrow">06 / VERIFIED LEARNING</span><h2>CREDENTIAL VAULT</h2></div><span class="section-note">CREDLY INTEGRATION</span></div>
+      <div class="credential-box"><div class="credential-icon">✧</div><div><h3>Certifications &amp; badges</h3><p>Verified credentials will be displayed here using your public Credly profile and badge links.</p></div><a class="btn secondary" id="credly-link" href="#" target="_blank" rel="noopener">ADD CREDLY URL ↗</a></div>
+      <p class="hint">The first version intentionally avoids inventing badge images or verification links. Add your public Credly URL in <code>script.js</code>.</p>
+    </section>
+
+    <section class="contact wrap reveal" id="contact"><span class="eyebrow">07 / ESTABLISH CONNECTION</span><h2>LET'S CONNECT<span class="green">.</span></h2><p>For professional opportunities and technical discussions.</p><div class="contact-links"><a href="#" id="linkedin-link">LINKEDIN ↗</a><a href="#" id="github-link">GITHUB ↗</a><a href="mailto:your.email@example.com" id="email-link">EMAIL ↗</a></div></section>
+  </main>
+  <footer class="wrap footer"><span>© <span id="year"></span> TANMOY SI</span><span>BUILT WITH LINUX MINDSET <b>▮</b></span><a href="#home">BACK TO TOP ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
