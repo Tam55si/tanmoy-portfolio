@@ -91,3 +91,29 @@
 .recovery-profile-btn.is-active strong{color:#7bea42}
 .recovery-profile-btn.is-active span{color:#b6cba9}
 @media(max-width:560px){.recovery-profile-options{grid-template-columns:1fr}.recovery-profile-btn{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.recovery-profile-btn span{text-align:right}}
+
+
+/* Interactive CI/CD pipeline */
+.pipeline{display:flex;align-items:stretch;gap:9px}
+.pipe-step{font:inherit;text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.pipe-step:hover,.pipe-step:focus-visible{border-color:var(--green);outline:none}
+.pipe-step.is-active{border-color:var(--green);background:#14220f;box-shadow:inset 0 0 0 1px #426d2c}
+.pipe-step.is-active b,.pipe-step.is-active span{color:var(--green)}
+.pipeline-detail{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.5fr);gap:10px 24px;margin-top:12px;padding:17px;border:1px solid #29451f;background:#080e07}
+.pipeline-detail h3{margin:5px 0 0;color:#d7e8ce;font-size:15px}
+.pipeline-detail p{margin:0;color:#a3b29b;font-size:11px;line-height:1.75}
+.pipeline-stage-output{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #20351a;padding-top:11px;font-size:10px;line-height:1.6}
+.pipeline-stage-output b{font:9px var(--mono);color:var(--green)}
+.pipeline-stage-output span{color:#a3b29b}
+.pipeline-tools{margin-top:15px;padding:14px;border:1px solid #21391a;background:#0b1309}
+.pipeline-tool-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.pipeline-tool-list span{padding:7px 9px;border:1px solid #29451f;background:#101b0c;color:#b8c9af;font:9px var(--mono)}
+.pipeline-disclaimer{margin:10px 0 0;color:#71816b;font:9px/1.6 var(--mono)}
+@media(max-width:760px){
+ .pipeline{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .pipe-arrow{display:none}
+ .pipe-step{min-height:90px}
+ .pipeline-detail{grid-template-columns:1fr;gap:10px}
+ .pipeline-stage-output{grid-column:auto}
+}
+@media(max-width:420px){.pipeline{grid-template-columns:1fr}}
