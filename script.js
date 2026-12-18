@@ -280,16 +280,16 @@ pipelineButtons.forEach(button => {
 
 // Credential vault: manually maintained links; no network request or automatic sync.
 const MANUAL_CREDENTIALS = [
-  { name: "Credly Certification 01", issuer: "Credly", url: "https://www.credly.com/badges/c704db25-c8dc-4ba1-b23b-8e7e95b20dc7" },
-  { name: "Credly Certification 02", issuer: "Credly", url: "https://www.credly.com/badges/80189be4-ed2e-423d-99f3-5f52a3aa14ea" },
-  { name: "Credly Certification 03", issuer: "Credly", url: "https://www.credly.com/badges/e7a96d8a-edbc-4cf1-8605-83f83f33a87f" },
-  { name: "Credly Certification 04", issuer: "Credly", url: "https://www.credly.com/badges/8468b37b-9f3e-4661-bcd5-1eea6e446d1d" },
-  { name: "Credly Certification 05", issuer: "Credly", url: "https://www.credly.com/badges/432bb1ae-2fa1-40c9-8e8d-5c499e50c09a" },
-  { name: "Credly Certification 06", issuer: "Credly", url: "https://www.credly.com/badges/d1121e6e-def9-4dd9-acdc-7004628291ad" },
-  { name: "Credly Certification 07", issuer: "Credly", url: "https://www.credly.com/badges/b6bc15a1-aac4-4c0b-83c0-4dec4defdc6d" },
-  { name: "Credly Certification 08", issuer: "Credly", url: "https://www.credly.com/badges/90f8d2ed-ecda-4fce-912d-8ad8aeff8e2b" },
-  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", url: "https://learn.microsoft.com/api/credentials/share/en-us/TanmoySi-5199/FD2C2613BA5ABE31?sharingId=20A1D04B2B26F1AE" }
-];
+  { name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/c704db25-c8dc-4ba1-b23b-8e7e95b20dc7" },
+  { name: "Associate Cloud Engineer", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/80189be4-ed2e-423d-99f3-5f52a3aa14ea" },
+  { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/e7a96d8a-edbc-4cf1-8605-83f83f33a87f" },
+  { name: "Professional Cloud Architect", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/8468b37b-9f3e-4661-bcd5-1eea6e446d1d" },
+  { name: "Generative AI Leader", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/432bb1ae-2fa1-40c9-8e8d-5c499e50c09a" },
+  { name: "Gemini Deployment – Certified Partner Specialist", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/d1121e6e-def9-4dd9-acdc-7004628291ad" },
+  { name: "Build Search and Recommendations Applications with AI Applications", issuer: "Google Cloud · Skill Badge", vendor: "gcp", url: "https://www.credly.com/badges/b6bc15a1-aac4-4c0b-83c0-4dec4defdc6d" },
+  { name: "AWS Well-Architected Proficient", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/90f8d2ed-ecda-4fce-912d-8ad8aeff8e2b" },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", vendor: "microsoft", url: "https://learn.microsoft.com/api/credentials/share/en-us/TanmoySi-5199/FD2C2613BA5ABE31?sharingId=20A1D04B2B26F1AE" }
+];;
 const credentialTrack = document.getElementById("credential-track");
 const credentialStatus = document.getElementById("credential-status");
 if (credentialTrack && credentialStatus) {
