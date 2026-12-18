@@ -54,8 +54,8 @@ const DEMO_SCENARIOS = {
       ["10:41:52", "INFO", "Sample deployment status: successful"],
       ["10:40:17", "INFO", "All demo service checks passed"]
     ],
-    cpu: [125,112,120,76,88,52,75,61,98,66,78,42,58,36,51,30],
-    memory: [145,137,140,126,132,112,119,106,121,100,110,91,102,82,93,75]
+    cpuTrend: [125,112,120,76,88,52,75,61,98,66,78,42,58,36,51,30],
+    memoryTrend: [145,137,140,126,132,112,119,106,121,100,110,91,102,82,93,75]
   },
   load: {
     cpu: 91, memory: 84, availability: "99.5", latency: 460,
@@ -67,8 +67,8 @@ const DEMO_SCENARIOS = {
       ["10:41:52", "WARN", "Memory pressure detected in sample worker pool"],
       ["10:40:17", "INFO", "Autoscaling recommendation generated (demo)"]
     ],
-    cpu: [130,115,92,75,58,48,38,28,20,14,10,8,6,5,4,3],
-    memory: [150,142,130,118,105,92,80,68,58,48,40,32,25,20,15,12]
+    cpuTrend: [130,115,92,75,58,48,38,28,20,14,10,8,6,5,4,3],
+    memoryTrend: [150,142,130,118,105,92,80,68,58,48,40,32,25,20,15,12]
   },
   degraded: {
     cpu: 24, memory: 39, availability: "97.8", latency: 720,
@@ -80,8 +80,8 @@ const DEMO_SCENARIOS = {
       ["10:41:52", "WARN", "Application response latency exceeded 300 ms"],
       ["10:40:17", "INFO", "Incident response workflow suggested (demo)"]
     ],
-    cpu: [125,120,122,118,126,120,124,116,122,118,125,120,123,117,121,115],
-    memory: [145,142,140,138,136,134,132,130,128,126,124,122,120,118,116,114]
+    cpuTrend: [125,120,122,118,126,120,124,116,122,118,125,120,123,117,121,115],
+    memoryTrend: [145,142,140,138,136,134,132,130,128,126,124,122,120,118,116,114]
   }
 };
 
@@ -110,8 +110,8 @@ const renderDemoScenario = scenarioName => {
   }
   const cpuLine = document.getElementById("ops-cpu-line");
   const memoryLine = document.getElementById("ops-memory-line");
-  if (cpuLine) cpuLine.setAttribute("points", makePolyline(data.cpu));
-  if (memoryLine) memoryLine.setAttribute("points", makePolyline(data.memory));
+  if (cpuLine) cpuLine.setAttribute("points", makePolyline(data.cpuTrend));
+  if (memoryLine) memoryLine.setAttribute("points", makePolyline(data.memoryTrend));
   document.querySelectorAll(".health-row").forEach((row, index) => {
     const label = row.querySelector("b span");
     const status = data.statuses[index];
@@ -227,3 +227,52 @@ if (recoveryProfileOptions) {
   });
   renderRecoveryProfile("business");
 }
+
+
+// Interactive CI/CD pipeline explainer. Selecting a stage updates its detail panel.
+const PIPELINE_STAGES = {
+  source: {
+    kicker: "STAGE 01 / SOURCE CONTROL",
+    title: "Commit and push",
+    description: "A developer commits a change and pushes it to the shared Git repository. The push starts the Jenkins pipeline through a configured webhook or polling trigger.",
+    output: "A versioned commit and a pipeline run linked to that revision."
+  },
+  build: {
+    kicker: "STAGE 02 / BUILD & PACKAGE",
+    title: "Run the pipeline and prepare changes",
+    description: "Jenkins checks out the repository and runs the defined jobs. For infrastructure changes, OpenTofu or Terraform can initialize and create a plan for review. Build outputs or deployment packages can be versioned in Nexus Repository.",
+    output: "A successful build, reviewed infrastructure plan where applicable, and versioned artifacts."
+  },
+  test: {
+    kicker: "STAGE 03 / TEST & VALIDATE",
+    title: "Validate before release",
+    description: "Run the checks defined for the application and infrastructure: syntax and configuration validation, automated tests, security or policy checks, and review of the proposed changes. Failed checks stop the pipeline from proceeding.",
+    output: "A test and validation result with issues reported before deployment."
+  },
+  deploy: {
+    kicker: "STAGE 04 / DEPLOY & VERIFY",
+    title: "Apply, configure and monitor",
+    description: "After required approvals, the pipeline applies the approved infrastructure change and runs configuration tasks using Ansible or PowerShell. AWS Systems Manager can support remote operations, while CloudWatch helps verify service and instance health after release.",
+    output: "A completed release with post-deployment checks and monitoring evidence."
+  }
+};
+const pipelineButtons = document.querySelectorAll("[data-pipeline-stage]");
+const renderPipelineStage = stageName => {
+  const stage = PIPELINE_STAGES[stageName] || PIPELINE_STAGES.source;
+  const putPipelineText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
+  putPipelineText("pipeline-stage-kicker", stage.kicker);
+  putPipelineText("pipeline-stage-title", stage.title);
+  putPipelineText("pipeline-stage-description", stage.description);
+  putPipelineText("pipeline-stage-output", stage.output);
+  pipelineButtons.forEach(button => {
+    const active = button.dataset.pipelineStage === stageName;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+};
+pipelineButtons.forEach(button => {
+  button.addEventListener("click", () => renderPipelineStage(button.dataset.pipelineStage));
+});
