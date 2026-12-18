@@ -328,8 +328,9 @@ if (credentialTrack) {
   fetch("credentials.json", { cache: "no-store" })
     .then(response => { if (!response.ok) throw new Error("Credential feed unavailable"); return response.json(); })
     .then(data => renderCredentials(data.badges))
-    .catch(() => {
-      credentialTrack.innerHTML = '<div class="credential-empty">Credential feed is temporarily unavailable. Use the Credly profile link to view the latest verified badges.</div>';
-      if (credentialStatus) credentialStatus.textContent = "CREDENTIAL SYNC UNAVAILABLE";
+    .catch(error => {
+      credentialTrack.innerHTML = '<div class="credential-empty">The badge feed could not be loaded. The daily Credly sync must complete successfully before badges appear here. You can still open your public Credly profile to verify your credentials.</div>';
+      if (credentialStatus) credentialStatus.textContent = "BADGE FEED NOT AVAILABLE · CHECK GITHUB ACTIONS";
+      console.warn("Credential vault feed request failed:", error);
     });
 }
