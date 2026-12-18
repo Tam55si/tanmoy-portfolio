@@ -94,34 +94,61 @@
       </div>
       <p class="disclaimer">Conceptual topology with sample names and states; no live Kubernetes cluster is connected.</p>
       <div class="kube-playbook">
-        <div class="playbook-heading"><div><span class="eyebrow">QUICK INCIDENT RUNBOOK</span><h3>COMMON KUBERNETES TROUBLESHOOTING</h3></div><span class="demo-tag">4 FIELD CHECKS</span></div>
-        <div class="playbook-grid">
+        <div class="playbook-heading"><div><span class="eyebrow">QUICK INCIDENT RUNBOOK</span><h3>COMMON KUBERNETES TROUBLESHOOTING</h3></div><span class="demo-tag">8 FIELD CHECKS</span></div>
+        <div class="playbook-grid" id="kube-playbook-list">
           <details class="playbook-item">
-            <summary><span class="playbook-number">01</span><span><b>CrashLoopBackOff</b><small>Container repeatedly starts and exits</small></span><span class="playbook-toggle">＋</span></summary>
-            <div class="playbook-body"><p><b>Check</b> — inspect current and previous container logs, then review pod events.</p><pre><code>kubectl logs &lt;pod&gt; -n &lt;namespace&gt;
-kubectl logs &lt;pod&gt; -n &lt;namespace&gt; --previous
-kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;</code></pre><p><b>Common fixes</b> — correct the startup command or configuration, verify required Secrets and ConfigMaps, check probes and resource limits. Fix the cause before restarting the workload.</p></div>
+            <summary><span class="playbook-number">01</span><span><b>CrashLoopBackOff</b><small>Container starts, exits and is repeatedly restarted</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — the container process exits repeatedly; Kubernetes applies an increasing restart delay. The cause is usually inside the container or its configuration.</p><p><b>Check</b> — previous logs are especially useful because the current container may not have stayed up long enough to log the failure.</p><pre><code>kubectl logs &lt;pod&gt; -n &lt;namespace&gt; --previous
+kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get events -n &lt;namespace&gt; --sort-by=.lastTimestamp</code></pre><p><b>Common fixes</b> — fix the application error, command/arguments, configuration, missing Secret or ConfigMap, dependency, or incorrect probe. Don't blindly delete the pod before identifying why it exits.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=0" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:00 ↗</a></div>
           </details>
           <details class="playbook-item">
             <summary><span class="playbook-number">02</span><span><b>ImagePullBackOff</b><small>Node cannot download the container image</small></span><span class="playbook-toggle">＋</span></summary>
-            <div class="playbook-body"><p><b>Check</b> — inspect pod events and confirm the image reference.</p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
-kubectl get pod &lt;pod&gt; -n &lt;namespace&gt; -o jsonpath='{.spec.containers[*].image}'</code></pre><p><b>Common fixes</b> — correct the registry, repository and tag; confirm the image exists; configure a valid imagePullSecret and ensure the node can reach the registry.</p></div>
+            <div class="playbook-body"><p><b>Check</b> — inspect pod events and confirm the exact image reference.</p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get pod &lt;pod&gt; -n &lt;namespace&gt; -o jsonpath='{.spec.containers[*].image}'</code></pre><p><b>Common fixes</b> — correct registry/repository/tag, confirm the image exists, configure a valid imagePullSecret, and verify node connectivity and registry permissions.</p></div>
           </details>
           <details class="playbook-item">
-            <summary><span class="playbook-number">03</span><span><b>Pod stuck in Pending</b><small>Scheduler cannot place the pod on a node</small></span><span class="playbook-toggle">＋</span></summary>
-            <div class="playbook-body"><p><b>Check</b> — inspect scheduling events, node readiness and allocatable resources.</p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
-kubectl get nodes
-kubectl describe nodes</code></pre><p><b>Common fixes</b> — adjust realistic CPU/memory requests, free capacity or scale the node pool; correct node selectors, affinity or taints/tolerations; verify PVCs if storage is blocking scheduling.</p></div>
+            <summary><span class="playbook-number">03</span><span><b>Pending — insufficient CPU</b><small>Scheduler cannot find a node with enough requested CPU</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — the pod has not been scheduled. The scheduler compares resource requests with each node's available allocatable capacity; low actual CPU usage does not mean the request can fit.</p><p><b>Check</b></p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl describe nodes
+kubectl top nodes</code></pre><p><b>Common fixes</b> — right-size CPU requests based on workload needs, free capacity, or add/scale worker nodes. Do not simply lower requests without checking performance and capacity requirements.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=14" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:14 ↗</a></div>
           </details>
           <details class="playbook-item">
-            <summary><span class="playbook-number">04</span><span><b>Service unreachable</b><small>Pods run, but clients cannot reach the application</small></span><span class="playbook-toggle">＋</span></summary>
-            <div class="playbook-body"><p><b>Check</b> — verify Service selectors, endpoints and target ports.</p><pre><code>kubectl get svc -n &lt;namespace&gt;
-kubectl describe svc &lt;service&gt; -n &lt;namespace&gt;
+            <summary><span class="playbook-number">04</span><span><b>Pending — selector / taint mismatch</b><small>No eligible node matches placement rules</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — the cluster may have free capacity, but nodeSelector, node affinity, or taints/tolerations prevent the pod from being placed.</p><p><b>Check</b></p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get nodes --show-labels
+kubectl describe node &lt;node&gt;</code></pre><p><b>Common fixes</b> — correct misspelled or missing node labels, adjust node affinity/selector rules, or add an appropriate toleration only when the workload is intended to run on that tainted node.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=21" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:21 ↗</a></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">05</span><span><b>Evicted pod</b><small>Kubelet terminates a pod under node resource pressure</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — the kubelet evicted the pod, commonly due to memory, ephemeral-storage or disk pressure on the node. BestEffort pods are generally at higher risk, but eviction order also considers priority and usage relative to requests.</p><p><b>Check</b></p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl describe node &lt;node&gt;
+kubectl get events -n &lt;namespace&gt; --sort-by=.lastTimestamp</code></pre><p><b>Common fixes</b> — identify the pressured resource, set realistic CPU/memory requests and limits, set ephemeral-storage requests/limits where appropriate, and address node capacity or workload leaks. Requests help scheduling and eviction decisions; limits cap container consumption.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=29" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:29 ↗</a></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">06</span><span><b>Failing readiness probe</b><small>Pod is running but not eligible for Service traffic</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — a failed readiness probe normally does not restart the container. Kubernetes marks the pod not ready and removes it from the ready Service endpoints until it passes again.</p><p><b>Check</b></p><pre><code>kubectl describe pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl get pod &lt;pod&gt; -n &lt;namespace&gt;
+kubectl logs &lt;pod&gt; -n &lt;namespace&gt;</code></pre><p><b>Common fixes</b> — correct the probe path, port or command; ensure the application binds to the expected interface; tune initialDelaySeconds, periodSeconds and failureThreshold to match real startup behaviour. Use a startupProbe for slow-starting applications where appropriate.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=42" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:42 ↗</a></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">07</span><span><b>Unbound PersistentVolumeClaim</b><small>Pod is waiting for storage to be provisioned or bound</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>What it means</b> — a PVC is not bound to a suitable PersistentVolume. With dynamic provisioning, the StorageClass provisioner may also be unable to create the requested volume.</p><p><b>Check</b></p><pre><code>kubectl get pvc -n &lt;namespace&gt;
+kubectl describe pvc &lt;claim&gt; -n &lt;namespace&gt;
+kubectl get storageclass
+kubectl get pv</code></pre><p><b>Common fixes</b> — correct the StorageClass name, verify the provisioner and its permissions, check requested size/access mode and volume topology, and confirm a compatible PV exists if using static provisioning. Check events for the actual provisioning error.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=51" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 00:51 ↗</a></div>
+          </details>
+          <details class="playbook-item">
+            <summary><span class="playbook-number">08</span><span><b>Service DNS lookup failure</b><small>Workload cannot resolve or reach a Kubernetes Service</small></span><span class="playbook-toggle">＋</span></summary>
+            <div class="playbook-body"><p><b>Check first</b> — confirm the Service exists and has ready endpoints. A selector/label mismatch or failing readiness probe is a common cause; do not assume CoreDNS is broken first.</p><pre><code>kubectl get svc &lt;service&gt; -n &lt;namespace&gt;
 kubectl get endpoints &lt;service&gt; -n &lt;namespace&gt;
-kubectl get pods --show-labels -n &lt;namespace&gt;</code></pre><p><b>Common fixes</b> — align Service selectors with pod labels, correct port/targetPort, confirm readiness probes pass, and review NetworkPolicies or ingress rules where applicable.</p></div>
+kubectl get pods --show-labels -n &lt;namespace&gt;
+kubectl describe svc &lt;service&gt; -n &lt;namespace&gt;</code></pre><p><b>Then check DNS</b> — from a pod in the same cluster, resolve the Service FQDN (service.namespace.svc.cluster.local). If endpoints and selectors are correct but resolution still fails, inspect pod DNS settings, CoreDNS pods/logs and NetworkPolicies.</p><pre><code>nslookup &lt;service&gt;.&lt;namespace&gt;.svc.cluster.local
+kubectl get pods -n kube-system -l k8s-app=kube-dns
+kubectl logs -n kube-system -l k8s-app=kube-dns</code></pre><p><b>Common fixes</b> — align Service selectors with pod labels, fix readiness, port/targetPort or namespace/FQDN, then investigate CoreDNS only if service discovery remains broken.</p><a class="playbook-source" href="https://www.youtube.com/watch?v=9MxSuvDki34&amp;t=65" target="_blank" rel="noopener noreferrer">VIDEO REFERENCE · 01:05 ↗</a></div>
           </details>
         </div>
-        <p class="playbook-note">Run commands in the correct cluster context and namespace. These are diagnostic examples; validate the cause before changing or deleting production resources.</p>
+        <p class="playbook-note">Run commands in the intended cluster context and namespace. These are diagnostic examples, not automatic fixes. Validate the cause before changing production resources. The linked video is an additional reference.</p>
       </div>
     </section>
 
