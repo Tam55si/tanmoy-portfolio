@@ -135,3 +135,7 @@
 .credential-empty{padding:20px;border:1px dashed #29451f;color:#91a489;font:10px/1.6 var(--mono);min-width:100%;text-align:center}
 .credential-footnote{margin-top:8px}
 @media(max-width:560px){.credential-card{flex-basis:245px;min-height:138px;padding:12px}.credential-badge-image{width:64px;height:64px;flex-basis:64px}.credential-toolbar{align-items:flex-start}.credential-toolbar .btn{width:100%;text-align:center}}
+
+/* Fallback icon for manually added credentials without supplied badge artwork */
+.credential-badge-placeholder{width:76px;height:76px;flex:0 0 76px;display:grid;place-items:center;border:1px solid #426d2c;background:#14220f;color:#7bea42;font-size:34px}
+@media(max-width:560px){.credential-badge-placeholder{width:64px;height:64px;flex-basis:64px}}
