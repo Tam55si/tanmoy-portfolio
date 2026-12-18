@@ -153,3 +153,66 @@ document.querySelectorAll(".ops-node").forEach(button => {
 });
 
 renderDemoScenario("normal");
+
+
+// Interactive RPO / RTO learning panel. All profiles are illustrative examples.
+const RECOVERY_PROFILES = {
+  critical: {
+    rpoValue: "5", rpoUnit: "MIN",
+    rtoValue: "30", rtoUnit: "MIN",
+    rpoDescription: "Only a small amount of recent data loss is acceptable. A 5-minute RPO means the recovery point should be no more than five minutes behind the disruption.",
+    rtoDescription: "The service is expected to be restored quickly. A 30-minute RTO means the recovery target is within half an hour.",
+    rpoMethod: "EXAMPLE: CONTINUOUS OR NEAR-REAL-TIME REPLICATION",
+    rtoMethod: "EXAMPLE: AUTOMATED FAILOVER AND PRE-PROVISIONED CAPACITY",
+    title: "CRITICAL WORKLOAD PROFILE",
+    explanation: "Designed as an example for services where interruption and data loss have high business impact. It generally requires more investment in replication, redundancy and tested failover."
+  },
+  business: {
+    rpoValue: "15", rpoUnit: "MIN",
+    rtoValue: "2", rtoUnit: "HOURS",
+    rpoDescription: "The maximum acceptable amount of recent data loss. A 15-minute RPO means the recovered data should be no more than 15 minutes behind the disruption.",
+    rtoDescription: "The target time to restore the service after disruption. A 2-hour RTO means the service should be recovered within two hours.",
+    rpoMethod: "EXAMPLE: FREQUENT BACKUPS OR REPLICATION",
+    rtoMethod: "EXAMPLE: DOCUMENTED RESTORE AND FAILOVER RUNBOOK",
+    title: "BUSINESS APPLICATION PROFILE",
+    explanation: "Balances recovery speed and operational cost for a typical business service. Backup frequency and restore procedures should be tested against these example targets."
+  },
+  standard: {
+    rpoValue: "4", rpoUnit: "HOURS",
+    rtoValue: "8", rtoUnit: "HOURS",
+    rpoDescription: "A longer data recovery gap may be acceptable. A 4-hour RPO means the restored data may be up to four hours behind the disruption.",
+    rtoDescription: "A longer service interruption may be acceptable. An 8-hour RTO means the service recovery target is within eight hours.",
+    rpoMethod: "EXAMPLE: SCHEDULED BACKUPS EVERY FEW HOURS",
+    rtoMethod: "EXAMPLE: RESTORE FROM BACKUP USING A RECOVERY RUNBOOK",
+    title: "STANDARD WORKLOAD PROFILE",
+    explanation: "An example for lower-priority workloads where the business can tolerate a longer outage and a larger recovery point. Lower-cost backup and restore approaches may be suitable."
+  }
+};
+
+const renderRecoveryProfile = profileName => {
+  const profile = RECOVERY_PROFILES[profileName] || RECOVERY_PROFILES.business;
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+  const setValue = (id, value, unit) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = `${value} <small>${unit}</small>`;
+  };
+  setValue("recovery-rpo", profile.rpoValue, profile.rpoUnit);
+  setValue("recovery-rto", profile.rtoValue, profile.rtoUnit);
+  setText("recovery-rpo-desc", profile.rpoDescription);
+  setText("recovery-rto-desc", profile.rtoDescription);
+  setText("recovery-rpo-method", profile.rpoMethod);
+  setText("recovery-rto-method", profile.rtoMethod);
+  const explainer = document.getElementById("recovery-explainer");
+  if (explainer) {
+    explainer.innerHTML = `<b>${profile.title}</b><span>${profile.explanation}</span>`;
+  }
+};
+
+const recoveryProfileSelect = document.getElementById("recovery-profile");
+if (recoveryProfileSelect) {
+  recoveryProfileSelect.addEventListener("change", () => renderRecoveryProfile(recoveryProfileSelect.value));
+  renderRecoveryProfile(recoveryProfileSelect.value);
+}
