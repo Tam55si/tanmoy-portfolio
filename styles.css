@@ -47,3 +47,17 @@
   .ops-node .pod{margin-top:7px}
   .node-inspector{overflow-wrap:anywhere}
 }
+
+
+/* Recovery objectives: illustrative RPO / RTO cards */
+.recovery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.recovery-card{border:1px solid #29451f;background:linear-gradient(145deg,#101b0c,#080e07);padding:18px}
+.recovery-label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.recovery-label>span{font:600 12px var(--mono);color:var(--green);border:1px solid #426d2c;padding:4px 7px}
+.recovery-label small{font:9px var(--mono);color:#879a7d}
+.recovery-card>strong{display:block;margin:12px 0 7px;color:#d7f4c9;font:500 30px var(--mono)}
+.recovery-card>strong small{font-size:12px;color:#8eaa81}
+.recovery-card p{font-size:11px;line-height:1.65;color:#a3b29b;margin:0}
+.recovery-foot{border-top:1px solid #20351a;margin-top:13px;padding-top:10px;color:#77936b;font:8px/1.5 var(--mono)}
+.recovery-note{font:9px/1.7 var(--mono);color:#788a70;margin:10px 0 0}
+@media(max-width:760px){.recovery-grid{grid-template-columns:1fr}.recovery-card{padding:15px}}
