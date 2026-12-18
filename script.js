@@ -134,18 +134,6 @@ document.querySelectorAll(".scenario-btn").forEach(button => {
   button.addEventListener("click", () => renderDemoScenario(button.dataset.scenario));
 });
 
-const periodSelect = document.getElementById("ops-period");
-if (periodSelect) {
-  periodSelect.addEventListener("change", () => {
-    const labels = { "1h": "LAST 1 HOUR", "6h": "LAST 6 HOURS", "24h": "LAST 24 HOURS" };
-    const label = labels[periodSelect.value];
-    const windowLabel = document.getElementById("ops-window");
-    const chartPeriod = document.getElementById("chart-period");
-    if (windowLabel) windowLabel.textContent = "TIME WINDOW: " + label;
-    if (chartPeriod) chartPeriod.textContent = label;
-  });
-}
-
 const NODE_DETAILS = {
   "worker-01": ["WORKER NODE 01 · SELECTED", "Workload: web-app · Pods: 3 · Sample state: Running"],
   "worker-02": ["WORKER NODE 02 · SELECTED", "Workload: api · Pods: 3 · Sample state: Running"],
