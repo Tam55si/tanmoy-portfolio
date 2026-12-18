@@ -276,3 +276,60 @@ const renderPipelineStage = stageName => {
 pipelineButtons.forEach(button => {
   button.addEventListener("click", () => renderPipelineStage(button.dataset.pipelineStage));
 });
+
+
+// Credential vault: generated daily from the public Credly badge feed.
+const credentialTrack = document.getElementById("credential-track");
+const credentialStatus = document.getElementById("credential-status");
+const formatCredentialDate = value => {
+  if (!value) return "DATE NOT PROVIDED";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("en", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(date);
+};
+const renderCredentials = badges => {
+  if (!credentialTrack || !credentialStatus) return;
+  credentialTrack.replaceChildren();
+  if (!Array.isArray(badges) || badges.length === 0) {
+    credentialTrack.innerHTML = '<div class="credential-empty">No public, accepted Credly badges were returned. Open your Credly profile to check badge visibility and acceptance.</div>';
+    credentialStatus.textContent = "0 PUBLIC CREDENTIALS FOUND";
+    return;
+  }
+  badges.forEach(badge => {
+    const card = document.createElement("a");
+    card.className = "credential-card";
+    card.href = badge.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.setAttribute("aria-label", `Open ${badge.name} issued by ${badge.issuer} on Credly`);
+    const image = document.createElement("img");
+    image.className = "credential-badge-image";
+    image.loading = "lazy";
+    image.alt = "";
+    if (typeof badge.image === "string" && badge.image.startsWith("https://images.credly.com/")) image.src = badge.image;
+    const details = document.createElement("div");
+    details.className = "credential-details";
+    const name = document.createElement("h3");
+    name.textContent = badge.name || "Credly badge";
+    const issuer = document.createElement("p");
+    issuer.textContent = badge.issuer || "Issuer not listed";
+    const date = document.createElement("span");
+    date.className = "credential-date";
+    date.textContent = `ISSUED ${formatCredentialDate(badge.issued)}`;
+    const verify = document.createElement("span");
+    verify.className = "credential-verify";
+    verify.textContent = "VERIFY ON CREDLY ↗";
+    details.append(name, issuer, date, verify);
+    card.append(image, details);
+    credentialTrack.append(card);
+  });
+  credentialStatus.textContent = `${badges.length} PUBLIC CREDENTIAL${badges.length === 1 ? "" : "S"} · SORTED NEWEST FIRST`;
+};
+if (credentialTrack) {
+  fetch("credentials.json", { cache: "no-store" })
+    .then(response => { if (!response.ok) throw new Error("Credential feed unavailable"); return response.json(); })
+    .then(data => renderCredentials(data.badges))
+    .catch(() => {
+      credentialTrack.innerHTML = '<div class="credential-empty">Credential feed is temporarily unavailable. Use the Credly profile link to view the latest verified badges.</div>';
+      if (credentialStatus) credentialStatus.textContent = "CREDENTIAL SYNC UNAVAILABLE";
+    });
+}
