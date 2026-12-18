@@ -159,3 +159,27 @@
 .ops-node .pod.is-pod-critical .pod-state{color:#ff9c87}
 .ops-node .pod.is-pod-warning i{background:#e5d47b}
 .ops-node .pod.is-pod-critical i{background:#ff927e}
+
+
+/* Kubernetes troubleshooting playbook */
+.kube-playbook{margin-top:18px;padding:17px;border:1px solid #25431c;background:linear-gradient(145deg,#0a1208,#060906)}
+.playbook-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.playbook-heading .eyebrow{margin-bottom:4px}
+.playbook-heading h3{margin:0;color:#d5e4ce;font-size:15px;letter-spacing:-.02em}
+.playbook-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.playbook-item{min-width:0;border:1px solid #29451f;background:#0b1309}
+.playbook-item[open]{border-color:#527d37;background:#0d170b}
+.playbook-item summary{display:flex;align-items:center;gap:11px;min-height:67px;padding:11px 13px;cursor:pointer;list-style:none}
+.playbook-item summary::-webkit-details-marker{display:none}
+.playbook-number{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid #426d2c;color:var(--green);font:10px var(--mono)}
+.playbook-item summary b{display:block;color:#d7e8ce;font:600 11px var(--mono)}
+.playbook-item summary small{display:block;margin-top:4px;color:#84977b;font-size:10px;line-height:1.4}
+.playbook-toggle{margin-left:auto;color:var(--green);font:18px var(--mono);transition:transform .2s}
+.playbook-item[open] .playbook-toggle{transform:rotate(45deg)}
+.playbook-body{padding:0 13px 13px;border-top:1px solid #20351a}
+.playbook-body p{margin:10px 0;color:#a3b29b;font-size:10px;line-height:1.65}
+.playbook-body p b{color:#b8e89d;font:600 9px var(--mono);text-transform:uppercase}
+.playbook-body pre{margin:0;padding:10px;overflow-x:auto;border:1px solid #1e3218;background:#030603;color:#c6d9bc;font:9px/1.7 var(--mono)}
+.playbook-note{margin:12px 0 0;color:#71816b;font:9px/1.65 var(--mono)}
+.playbook-item summary:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+@media(max-width:760px){.playbook-grid{grid-template-columns:1fr}.kube-playbook{padding:12px}.playbook-heading{align-items:flex-start}.playbook-heading .demo-tag{font-size:7px}}
