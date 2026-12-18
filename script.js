@@ -278,18 +278,23 @@ pipelineButtons.forEach(button => {
 });
 
 
-// Credential vault: manually maintained links; no network request or automatic sync.
+// Credential vault: manual credentials with inline, self-contained badge artwork.
 const MANUAL_CREDENTIALS = [
-  { name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/c704db25-c8dc-4ba1-b23b-8e7e95b20dc7" },
-  { name: "Associate Cloud Engineer", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/80189be4-ed2e-423d-99f3-5f52a3aa14ea" },
-  { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/e7a96d8a-edbc-4cf1-8605-83f83f33a87f" },
-  { name: "Professional Cloud Architect", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/8468b37b-9f3e-4661-bcd5-1eea6e446d1d" },
-  { name: "Generative AI Leader", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/432bb1ae-2fa1-40c9-8e8d-5c499e50c09a" },
-  { name: "Gemini Deployment – Certified Partner Specialist", issuer: "Google Cloud", vendor: "gcp", url: "https://www.credly.com/badges/d1121e6e-def9-4dd9-acdc-7004628291ad" },
-  { name: "Build Search and Recommendations Applications with AI Applications", issuer: "Google Cloud · Skill Badge", vendor: "gcp", url: "https://www.credly.com/badges/b6bc15a1-aac4-4c0b-83c0-4dec4defdc6d" },
-  { name: "AWS Well-Architected Proficient", issuer: "Amazon Web Services", vendor: "aws", url: "https://www.credly.com/badges/90f8d2ed-ecda-4fce-912d-8ad8aeff8e2b" },
-  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", vendor: "microsoft", url: "https://learn.microsoft.com/api/credentials/share/en-us/TanmoySi-5199/FD2C2613BA5ABE31?sharingId=20A1D04B2B26F1AE" }
-];;
+  { name: "AWS Certified Solutions Architect – Associate", issuer: "Amazon Web Services", kind: "aws", url: "https://www.credly.com/badges/c704db25-c8dc-4ba1-b23b-8e7e95b20dc7" },
+  { name: "Associate Cloud Engineer", issuer: "Google Cloud", kind: "google", url: "https://www.credly.com/badges/80189be4-ed2e-423d-99f3-5f52a3aa14ea" },
+  { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", kind: "aws", url: "https://www.credly.com/badges/e7a96d8a-edbc-4cf1-8605-83f83f33a87f" },
+  { name: "Professional Cloud Architect", issuer: "Google Cloud", kind: "google", url: "https://www.credly.com/badges/8468b37b-9f3e-4661-bcd5-1eea6e446d1d" },
+  { name: "Generative AI Leader", issuer: "Google Cloud", kind: "google", url: "https://www.credly.com/badges/432bb1ae-2fa1-40c9-8e8d-5c499e50c09a" },
+  { name: "Gemini Deployment – Certified Partner Specialist", issuer: "Google Cloud", kind: "google", url: "https://www.credly.com/badges/d1121e6e-def9-4dd9-acdc-7004628291ad" },
+  { name: "Build Search and Recommendations Applications with AI Applications", issuer: "Google Cloud · Skill Badge", kind: "google", url: "https://www.credly.com/badges/b6bc15a1-aac4-4c0b-83c0-4dec4defdc6d" },
+  { name: "AWS Well-Architected Proficient", issuer: "Amazon Web Services", kind: "aws", url: "https://www.credly.com/badges/90f8d2ed-ecda-4fce-912d-8ad8aeff8e2b" },
+  { name: "Microsoft Certified: Azure Fundamentals (AZ-900)", issuer: "Microsoft", kind: "microsoft", url: "https://learn.microsoft.com/api/credentials/share/en-us/TanmoySi-5199/FD2C2613BA5ABE31?sharingId=20A1D04B2B26F1AE" }
+];
+const credentialArtwork = {
+  aws: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 4 108 31v58l-48 27L12 89V31Z" fill="#172b72" stroke="#4b9cff" stroke-width="5"/><text x="60" y="48" text-anchor="middle" fill="#fff" font-size="18" font-family="Arial" font-weight="700">aws</text><path d="M35 62h50" stroke="#fff" stroke-width="2"/><text x="60" y="81" text-anchor="middle" fill="#fff" font-size="12" font-family="Arial">CERTIFIED</text><path d="M35 96q25 12 50 0" fill="none" stroke="#ffad32" stroke-width="4"/></svg>',
+  google: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" fill="#f4f6f8" stroke="#cbd3dc" stroke-width="2"/><circle cx="60" cy="60" r="39" fill="none" stroke="#4285f4" stroke-width="7"/><path d="M42 62a19 19 0 0 1 34-12" fill="none" stroke="#ea4335" stroke-width="9" stroke-linecap="round"/><path d="M76 50a19 19 0 0 1 0 24" fill="none" stroke="#4285f4" stroke-width="9" stroke-linecap="round"/><path d="M76 74H49" fill="none" stroke="#34a853" stroke-width="9" stroke-linecap="round"/><path d="M49 74a19 19 0 0 1-7-25" fill="none" stroke="#fbbc04" stroke-width="9" stroke-linecap="round"/><text x="60" y="105" text-anchor="middle" fill="#5d6670" font-size="7" font-family="Arial">GOOGLE CLOUD</text></svg>',
+  microsoft: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 5 105 23v37c0 28-20 46-45 55C35 106 15 88 15 60V23Z" fill="#123e73" stroke="#7ebcff" stroke-width="4"/><rect x="34" y="33" width="22" height="22" fill="#f35325"/><rect x="59" y="33" width="22" height="22" fill="#81bc06"/><rect x="34" y="58" width="22" height="22" fill="#05a6f0"/><rect x="59" y="58" width="22" height="22" fill="#ffba08"/><text x="60" y="96" text-anchor="middle" fill="#fff" font-size="9" font-family="Arial" font-weight="700">AZURE</text></svg>'
+};
 const credentialTrack = document.getElementById("credential-track");
 const credentialStatus = document.getElementById("credential-status");
 if (credentialTrack && credentialStatus) {
@@ -304,7 +309,7 @@ if (credentialTrack && credentialStatus) {
     const icon = document.createElement("div");
     icon.className = "credential-badge-placeholder";
     icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = '<svg viewBox="0 0 100 100" role="presentation" focusable="false"><path d="M50 5 62 15 78 14 82 30 95 40 88 55 92 72 75 80 66 94 50 88 34 94 25 80 8 72 12 55 5 40 18 30 22 14 38 15Z" fill="#14220f" stroke="#78e342" stroke-width="2"/><circle cx="50" cy="46" r="23" fill="#0a1009" stroke="#a0f477" stroke-width="2"/><path d="m50 30 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#78e342"/><path d="M38 69 34 91 50 82 66 91 62 69" fill="#29451f" stroke="#78e342" stroke-width="2"/></svg><span>' + String(index + 1).padStart(2, "0") + '</span>';
+    icon.innerHTML = credentialArtwork[credential.kind];
     const details = document.createElement("div");
     details.className = "credential-details";
     const name = document.createElement("h3");
@@ -313,7 +318,7 @@ if (credentialTrack && credentialStatus) {
     issuer.textContent = credential.issuer;
     const verify = document.createElement("span");
     verify.className = "credential-verify";
-    verify.textContent = credential.issuer === "Microsoft" ? "VIEW CREDENTIAL ↗" : "VERIFY ON CREDLY ↗";
+    verify.textContent = credential.kind === "microsoft" ? "VIEW CREDENTIAL ↗" : "VERIFY ON CREDLY ↗";
     details.append(name, issuer, verify);
     card.append(icon, details);
     credentialTrack.append(card);
