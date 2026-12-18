@@ -97,12 +97,19 @@
 
     <section class="section wrap reveal" id="pipeline">
       <div class="section-heading"><div><span class="eyebrow">04 / DELIVERY AUTOMATION</span><h2>CI / CD PIPELINE</h2></div><span class="demo-tag">SAMPLE FLOW</span></div>
-      <div class="pipeline">
-        <div class="pipe-step"><span>01</span><b>GIT PUSH</b><small>Source control</small></div><div class="pipe-arrow">→</div>
-        <div class="pipe-step"><span>02</span><b>BUILD</b><small>Jenkins</small></div><div class="pipe-arrow">→</div>
-        <div class="pipe-step"><span>03</span><b>TEST</b><small>Quality checks</small></div><div class="pipe-arrow">→</div>
-        <div class="pipe-step"><span>04</span><b>DEPLOY</b><small>Release</small></div>
+      <div class="pipeline" role="group" aria-label="Select a CI/CD pipeline stage">
+        <button class="pipe-step is-active" type="button" data-pipeline-stage="source" aria-pressed="true"><span>01</span><b>GIT PUSH</b><small>Source control</small></button><div class="pipe-arrow" aria-hidden="true">→</div>
+        <button class="pipe-step" type="button" data-pipeline-stage="build" aria-pressed="false"><span>02</span><b>BUILD</b><small>Pipeline &amp; package</small></button><div class="pipe-arrow" aria-hidden="true">→</div>
+        <button class="pipe-step" type="button" data-pipeline-stage="test" aria-pressed="false"><span>03</span><b>TEST</b><small>Validation &amp; checks</small></button><div class="pipe-arrow" aria-hidden="true">→</div>
+        <button class="pipe-step" type="button" data-pipeline-stage="deploy" aria-pressed="false"><span>04</span><b>DEPLOY</b><small>Release &amp; verify</small></button>
       </div>
+      <article class="pipeline-detail" aria-live="polite">
+        <div><span class="eyebrow" id="pipeline-stage-kicker">STAGE 01 / SOURCE CONTROL</span><h3 id="pipeline-stage-title">Commit and push</h3></div>
+        <p id="pipeline-stage-description">A developer commits a change and pushes it to the shared Git repository. The push starts the Jenkins pipeline through a configured webhook or polling trigger.</p>
+        <div class="pipeline-stage-output"><b>EXPECTED OUTPUT</b><span id="pipeline-stage-output">A versioned commit and a pipeline run linked to that revision.</span></div>
+      </article>
+      <div class="pipeline-tools"><span class="eyebrow">TOOLS USED ACROSS THIS FLOW</span><div class="pipeline-tool-list"><span>Git</span><span>Jenkins</span><span>OpenTofu / Terraform</span><span>Ansible</span><span>PowerShell</span><span>Nexus Repository</span><span>AWS Systems Manager</span><span>Amazon CloudWatch</span></div></div>
+      <p class="pipeline-disclaimer">Illustrative workflow based on the technologies in this portfolio; exact stages and approval gates vary by application and environment.</p>
     </section>
 
     <section class="section wrap reveal" id="ops">
