@@ -106,22 +106,40 @@
     </section>
 
     <section class="section wrap reveal" id="ops">
-      <div class="section-heading"><div><span class="eyebrow">05 / OBSERVABILITY</span><h2>SYSTEM MONITOR</h2></div><span class="demo-tag">DEMO MODE</span></div>
+      <div class="section-heading"><div><span class="eyebrow">05 / OBSERVABILITY</span><h2>PLATFORM OPERATIONS CONSOLE</h2></div><span class="demo-tag">SIMULATED DEMO DATA · NOT LIVE</span></div>
       <div class="dashboard">
-        <div class="dash-top"><div><span class="live-dot"></span> PLATFORM OVERVIEW <small>· SAMPLE TELEMETRY</small></div><span>LAST 60 MIN</span></div>
+        <div class="dash-top"><div><span class="live-dot"></span> DEMO ENVIRONMENT <small>· SIMULATED TELEMETRY ONLY</small></div><span id="ops-window">TIME WINDOW: LAST 1 HOUR</span></div>
+        <div class="ops-toolbar">
+          <div class="ops-control"><label for="ops-period">TIME WINDOW</label><select id="ops-period"><option value="1h">Last 1 hour</option><option value="6h">Last 6 hours</option><option value="24h">Last 24 hours</option></select></div>
+          <div class="ops-control"><label>SCENARIO</label><div class="scenario-buttons"><button class="scenario-btn active" data-scenario="normal" type="button">NORMAL</button><button class="scenario-btn" data-scenario="load" type="button">HIGH LOAD</button><button class="scenario-btn" data-scenario="degraded" type="button">DEGRADED</button></div></div>
+        </div>
+        <div class="ops-banner" id="ops-banner" role="status"><b>● NORMAL OPERATIONS</b><span>All simulated components are within their example thresholds.</span></div>
         <div class="metric-grid">
-          <article class="metric"><span>CPU UTILIZATION</span><strong>42<small>%</small></strong><div class="meter"><i style="width:42%"></i></div><small>Within sample threshold</small></article>
-          <article class="metric"><span>MEMORY UTILIZATION</span><strong>68<small>%</small></strong><div class="meter"><i style="width:68%"></i></div><small>Within sample threshold</small></article>
-          <article class="metric"><span>AVAILABILITY</span><strong>99.9<small>%</small></strong><div class="meter"><i style="width:99.9%"></i></div><small>Illustrative SLO panel</small></article>
-          <article class="metric"><span>NETWORK LOAD</span><strong>56<small>%</small></strong><div class="meter"><i style="width:56%"></i></div><small>Sample throughput</small></article>
+          <article class="metric"><span>CPU UTILIZATION <small>SIMULATED</small></span><strong id="ops-cpu">42<small>%</small></strong><div class="meter"><i id="ops-cpu-bar" style="width:42%"></i></div><small id="ops-cpu-note">Below 80% example alert threshold</small></article>
+          <article class="metric"><span>MEMORY UTILIZATION <small>SIMULATED</small></span><strong id="ops-memory">68<small>%</small></strong><div class="meter"><i id="ops-memory-bar" style="width:68%"></i></div><small id="ops-memory-note">Below 85% example alert threshold</small></article>
+          <article class="metric"><span>AVAILABILITY <small>SIMULATED</small></span><strong id="ops-availability">99.9<small>%</small></strong><div class="meter"><i id="ops-availability-bar" style="width:99.9%"></i></div><small>Illustrative SLO indicator</small></article>
+          <article class="metric"><span>LATENCY P95 <small>SIMULATED</small></span><strong id="ops-latency">86<small> ms</small></strong><div class="meter"><i id="ops-latency-bar" style="width:17.2%"></i></div><small id="ops-latency-note">Below 300 ms example threshold</small></article>
         </div>
+        <div class="ops-subheading"><div><span class="eyebrow">01 / CLUSTER EXPLORER</span><h3>KUBERNETES TOPOLOGY</h3></div><span class="demo-tag">CONCEPTUAL CLUSTER</span></div>
+        <div class="cluster-panel ops-cluster">
+          <div class="cluster-control"><span class="kube-symbol">⎈</span><div><strong>CONTROL PLANE</strong><small>API SERVER · SCHEDULER · CONTROLLER MANAGER</small></div><span class="state">● <span id="control-state">READY</span></span></div>
+          <div class="connector"></div>
+          <div class="node-grid ops-node-grid">
+            <button class="node ops-node selected" type="button" data-node="worker-01" aria-pressed="true"><span class="node-title"><span>▣</span> WORKER NODE 01 <b class="node-state">READY</b></span><span class="pod"><i></i> deployment / web-app</span><span class="pod"><i></i> pod / web-app-7d9</span><span class="pod"><i></i> pod / metrics-agent</span></button>
+            <button class="node ops-node" type="button" data-node="worker-02" aria-pressed="false"><span class="node-title"><span>▣</span> WORKER NODE 02 <b class="node-state">READY</b></span><span class="pod"><i></i> deployment / api</span><span class="pod"><i></i> pod / api-6bc</span><span class="pod"><i></i> pod / log-agent</span></button>
+            <button class="node ops-node" type="button" data-node="worker-03" aria-pressed="false"><span class="node-title"><span>▣</span> WORKER NODE 03 <b class="node-state">READY</b></span><span class="pod"><i></i> deployment / worker</span><span class="pod"><i></i> pod / worker-4f2</span><span class="pod"><i></i> pod / metrics-agent</span></button>
+          </div>
+          <div class="node-inspector" id="node-inspector" aria-live="polite"><b>WORKER NODE 01 · SELECTED</b><span>Workload: web-app · Pods: 3 · Sample state: Running</span><small>Illustrative node details; no Kubernetes API is connected.</small></div>
+          <div class="cluster-legend"><span><i></i> Running pod</span><span>Namespace: default</span><span>All node data simulated</span></div>
+        </div>
+        <div class="ops-subheading"><div><span class="eyebrow">02 / TELEMETRY</span><h3>RESOURCE TRENDS &amp; SERVICE HEALTH</h3></div><span class="demo-tag">SAMPLE SERIES</span></div>
         <div class="chart-grid">
-          <article class="chart-card"><div class="chart-title">RESOURCE UTILIZATION <span>CPU / MEMORY</span></div><svg viewBox="0 0 600 170" role="img" aria-label="Illustrative CPU and memory trend chart"><defs><pattern id="grid" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 34" fill="none" stroke="#20351d" stroke-width="1"/></pattern></defs><rect width="600" height="170" fill="url(#grid)"/><polyline points="0,125 40,112 80,120 120,76 160,88 200,52 240,75 280,61 320,98 360,66 400,78 440,42 480,58 520,36 560,51 600,30" fill="none" stroke="#7bea42" stroke-width="3"/><polyline points="0,145 40,137 80,140 120,126 160,132 200,112 240,119 280,106 320,121 360,100 400,110 440,91 480,102 520,82 560,93 600,75" fill="none" stroke="#42c9b0" stroke-width="3"/></svg><div class="chart-legend"><span><i></i> CPU</span><span><i></i> MEMORY</span></div></article>
-          <article class="chart-card health-card"><div class="chart-title">SERVICE HEALTH <span>MOCK STATUS</span></div><div class="health-row"><span>API GATEWAY</span><b>● HEALTHY</b></div><div class="health-row"><span>APPLICATION</span><b>● HEALTHY</b></div><div class="health-row"><span>DATABASE</span><b>● HEALTHY</b></div><div class="health-row"><span>MONITORING</span><b>● HEALTHY</b></div><div class="health-row"><span>CONTAINER PLATFORM</span><b>● HEALTHY</b></div></article>
+          <article class="chart-card"><div class="chart-title">RESOURCE UTILIZATION <span>CPU / MEMORY · SIMULATED</span></div><svg viewBox="0 0 600 170" role="img" aria-label="Simulated CPU and memory utilization trends"><defs><pattern id="ops-grid" width="60" height="34" patternUnits="userSpaceOnUse"><path d="M 60 0 L 0 0 0 34" fill="none" stroke="#20351d" stroke-width="1"/></pattern></defs><rect width="600" height="170" fill="url(#ops-grid)"/><polyline id="ops-cpu-line" points="0,125 40,112 80,120 120,76 160,88 200,52 240,75 280,61 320,98 360,66 400,78 440,42 480,58 520,36 560,51 600,30" fill="none" stroke="#7bea42" stroke-width="3"/><polyline id="ops-memory-line" points="0,145 40,137 80,140 120,126 160,132 200,112 240,119 280,106 320,121 360,100 400,110 440,91 480,102 520,82 560,93 600,75" fill="none" stroke="#42c9b0" stroke-width="3"/></svg><div class="chart-legend"><span><i></i> CPU</span><span><i></i> MEMORY</span><span id="chart-period">LAST 1H</span></div></article>
+          <article class="chart-card health-card"><div class="chart-title">SERVICE HEALTH <span>SIMULATED CHECKS</span></div><div class="health-row" data-health="api"><span>API GATEWAY</span><b>● <span>HEALTHY</span></b></div><div class="health-row" data-health="app"><span>APPLICATION</span><b>● <span>HEALTHY</span></b></div><div class="health-row" data-health="db"><span>DATABASE</span><b>● <span>HEALTHY</span></b></div><div class="health-row" data-health="monitor"><span>MONITORING</span><b>● <span>HEALTHY</span></b></div><div class="health-row" data-health="cluster"><span>CONTAINER PLATFORM</span><b>● <span>HEALTHY</span></b></div></article>
         </div>
-        <div class="event-log"><div class="chart-title">EVENT LOG <span>SIMULATED</span></div><p><time>10:42:08</time> <b>INFO</b> Metrics collection cycle completed</p><p><time>10:41:52</time> <b>INFO</b> Sample deployment status: successful</p><p><time>10:40:17</time> <b>INFO</b> All demo service checks passed</p></div>
+        <div class="event-log"><div class="chart-title">INCIDENT &amp; EVENT LOG <span>SIMULATED EVENTS</span></div><div id="ops-events" aria-live="polite"><p><time>10:42:08</time> <b>INFO</b> Metrics collection cycle completed</p><p><time>10:41:52</time> <b>INFO</b> Sample deployment status: successful</p><p><time>10:40:17</time> <b>INFO</b> All demo service checks passed</p></div></div>
       </div>
-      <p class="disclaimer">All dashboard figures, service states, graphs and events are fixed sample data for visual demonstration only. They are not live production metrics.</p>
+      <p class="disclaimer">Every metric, chart point, node, pod, service state, alert and event in this console is simulated demo data. Selecting scenarios changes the illustration only; it does not query or control real infrastructure.</p>
     </section>
 
     <section class="section wrap reveal" id="credentials">
