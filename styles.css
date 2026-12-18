@@ -138,3 +138,10 @@
 @media(max-width:900px){.credential-track{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.credential-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.credential-card{min-height:175px;padding:13px 9px}.credential-toolbar{align-items:flex-start}.credential-toolbar .btn{width:100%;text-align:center}}
 @media(max-width:360px){.credential-track{grid-template-columns:1fr}}
+
+/* Vendor-specific credential marks and readable certification labels */
+.credential-badge-placeholder{font:700 27px var(--sans);letter-spacing:-.06em;border-radius:8px}
+.credential-badge-placeholder.vendor-aws{background:linear-gradient(145deg,#243c78,#10234f);border:2px solid #4b91ed;color:#fff;font-size:21px;letter-spacing:-.08em}
+.credential-badge-placeholder.vendor-gcp{background:#f2f4f5;border:2px solid #aeb8c2;color:#4285f4;font-size:35px}
+.credential-badge-placeholder.vendor-microsoft{background:linear-gradient(145deg,#124b86,#092e56);border:2px solid #68a9e8;color:#fff;font-size:29px}
+.credential-details h3{min-height:3.2em}
