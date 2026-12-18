@@ -379,3 +379,16 @@ if (credentialTrack && credentialStatus) {
   });
   credentialStatus.textContent = `${MANUAL_CREDENTIALS.length} MANUALLY ADDED CREDENTIALS`;
 }
+
+
+// Keep the Kubernetes troubleshooting accordion exclusive: only one case open at a time.
+const kubePlaybook = document.getElementById("kube-playbook-list");
+if (kubePlaybook) {
+  kubePlaybook.addEventListener("toggle", event => {
+    const opened = event.target;
+    if (!(opened instanceof HTMLDetailsElement) || !opened.open) return;
+    kubePlaybook.querySelectorAll("details.playbook-item").forEach(item => {
+      if (item !== opened) item.open = false;
+    });
+  }, true);
+}
