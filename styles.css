@@ -145,3 +145,17 @@
 .credential-badge-placeholder.vendor-gcp{background:#f2f4f5;border:2px solid #aeb8c2;color:#4285f4;font-size:35px}
 .credential-badge-placeholder.vendor-microsoft{background:linear-gradient(145deg,#124b86,#092e56);border:2px solid #68a9e8;color:#fff;font-size:29px}
 .credential-details h3{min-height:3.2em}
+
+
+/* Scenario-aware Kubernetes node and pod states in the observability demo */
+.ops-node .node-state{transition:color .2s ease}
+.ops-node.is-node-warning{border-color:#9b8735;background:#211d0c}
+.ops-node.is-node-warning .node-state{color:#e5d47b}
+.ops-node.is-node-critical{border-color:#984b3d;background:#260f0d}
+.ops-node.is-node-critical .node-state{color:#ff9c87}
+.ops-node .pod{position:relative;padding-right:88px}
+.ops-node .pod-state{position:absolute;right:7px;top:50%;transform:translateY(-50%);font:7px var(--mono);color:var(--green);white-space:nowrap}
+.ops-node .pod.is-pod-warning .pod-state{color:#e5d47b}
+.ops-node .pod.is-pod-critical .pod-state{color:#ff9c87}
+.ops-node .pod.is-pod-warning i{background:#e5d47b}
+.ops-node .pod.is-pod-critical i{background:#ff927e}
